@@ -7,11 +7,11 @@ import type { Copy } from '@/copy';
 
 type State = 'idle' | 'sending' | 'joined' | 'failed';
 
-// Where signups go is set at build time (NEXT_PUBLIC_WAITLIST_URL); without one, as in a preview, a signup only shows its thanks.
-const WAITLIST_URL: string | undefined = process.env.NEXT_PUBLIC_WAITLIST_URL;
+// Signups go to the site's own route; the one-file preview builds with NEXT_PUBLIC_WAITLIST_URL='' and only thanks.
+const WAITLIST_URL: string = process.env.NEXT_PUBLIC_WAITLIST_URL ?? '/api/waitlist';
 
 async function join(email: string, lang: string): Promise<boolean> {
-  if (WAITLIST_URL === undefined || WAITLIST_URL === '') {
+  if (WAITLIST_URL === '') {
     return true;
   }
   const response = await fetch(WAITLIST_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, lang }) });

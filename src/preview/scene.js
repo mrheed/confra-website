@@ -14,7 +14,7 @@
     cards: rowOf(find((t) => t.includes('Pricing cards'))),
     asked: rowOf(find((t) => t.includes('Needs you'))),
     reply: rowOf(find((t) => t.includes('tests pass') && !t.includes('Needs you'))),
-    check: rowOf(find((t) => t.includes('Second check'))),
+    check: rowOf(find((t) => t.includes('nothing to fix'))),
     live: rowOf(find((t) => t.includes('Live on'))),
   };
   const order = ['ask', 'on', 'cards', 'asked', 'reply', 'check', 'live'];

@@ -1,5 +1,6 @@
 'use client';
 
+import { Heart } from 'lucide-react';
 import { useRef } from 'react';
 import { AppPreview } from '@/components/app-preview';
 import { FeatureCards } from '@/components/feature-cards';
@@ -39,7 +40,12 @@ export function Landing({ t, lang, previewDoc }: { t: Copy; lang: Lang; previewD
       </section>
       <footer className="mx-auto mt-40 flex w-full max-w-6xl flex-wrap items-center gap-6 px-6 py-10 text-sm text-muted-foreground">
         <span className="flex items-center gap-2 text-foreground"><ConfraMark size={16} className="text-brand" />Confra</span>
-        <nav className="ml-auto flex gap-6">{t.footer.map((item) => <a key={item} href="#" className="hover:text-foreground">{item}</a>)}</nav>
+        <nav className="flex gap-6">{t.footer.map((item) => <a key={item} href="#" className="hover:text-foreground">{item}</a>)}</nav>
+        <a href="https://github.com/mrheed" target="_blank" rel="noreferrer" className="ml-auto flex items-center gap-1.5 hover:text-foreground">
+          {t.builtWith}
+          <Heart aria-label={t.love} className="size-3.5 fill-brand text-brand" />
+          {t.by} <span className="text-foreground">Heed</span>
+        </a>
       </footer>
     </div>
   );

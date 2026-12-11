@@ -34,7 +34,9 @@
     "app",
     ".next/types/**/*.ts",
     "next.config.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    "test",
+    "vitest.config.ts"
   ],
   "exclude": [
     "node_modules"

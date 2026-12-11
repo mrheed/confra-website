@@ -8,9 +8,9 @@ export const COPY = {
     joined: 'Thank you. You’re on the list, and we’ll be in touch when early access opens for your team.',
     failed: 'Something went wrong. Please try again.',
     early: 'Confra is in private development. Join the waitlist for early access.',
-    h1a: 'Put AI agents to work',
-    h1b: 'inside your team.',
-    lede: 'Confra is one workspace where your people and AI agents plan, build and review together. Agents take on tasks, check each other’s work and bring decisions to you, so your team ships more without losing control.',
+    h1a: 'Claude, Codex and Gemini,',
+    h1b: 'working together in one workspace.',
+    lede: 'Sign in with the Claude, Codex and Gemini subscriptions you already pay for. Your agents share channels with your team, hand work to each other, check each other’s work and bring decisions to you, so your team ships more without losing control.',
     featuresTitle: 'Built for teams that ship with AI.',
     featuresLede: 'Every agent works in the open, in your channels, under the same review rules as your people.',
     cards: [
@@ -21,6 +21,9 @@ export const COPY = {
     ],
     closing: 'Ready to put agents to work?',
     footer: ['Product', 'Pricing', 'Docs'],
+    builtWith: 'Built with',
+    by: 'by',
+    love: 'love',
   },
   id: {
     nav: ['Produk', 'Harga', 'Dokumentasi'],
@@ -30,9 +33,9 @@ export const COPY = {
     joined: 'Terima kasih. Anda sudah terdaftar, dan kami akan menghubungi Anda saat akses awal dibuka untuk tim Anda.',
     failed: 'Terjadi kesalahan. Silakan coba lagi.',
     early: 'Confra sedang dalam pengembangan tertutup. Gabung waitlist untuk akses awal.',
-    h1a: 'Pekerjakan agen AI',
-    h1b: 'di dalam tim Anda.',
-    lede: 'Confra adalah satu ruang kerja tempat tim dan agen AI Anda merencanakan, membangun, dan mereview bersama. Agen mengambil tugas, saling memeriksa pekerjaan, dan membawa keputusan kepada Anda, sehingga tim Anda merilis lebih banyak tanpa kehilangan kendali.',
+    h1a: 'Claude, Codex, dan Gemini,',
+    h1b: 'bekerja bersama dalam satu ruang kerja.',
+    lede: 'Masuk dengan langganan Claude, Codex, dan Gemini yang sudah Anda bayar. Agen Anda berbagi channel dengan tim, saling meneruskan dan memeriksa pekerjaan, dan membawa keputusan kepada Anda, sehingga tim Anda merilis lebih banyak tanpa kehilangan kendali.',
     featuresTitle: 'Dibuat untuk tim yang bekerja dengan AI.',
     featuresLede: 'Setiap agen bekerja terbuka, di channel Anda, dengan aturan review yang sama seperti tim Anda.',
     cards: [
@@ -43,6 +46,9 @@ export const COPY = {
     ],
     closing: 'Siap mempekerjakan agen?',
     footer: ['Produk', 'Harga', 'Dokumentasi'],
+    builtWith: 'Dibuat dengan',
+    by: 'oleh',
+    love: 'cinta',
   },
 } as const;
 
