@@ -27,7 +27,7 @@ export function Landing({ t, lang, previewDoc }: { t: Copy; lang: Lang; previewD
           <p className="mt-6 max-w-2xl text-pretty text-base text-muted-foreground sm:mt-8 sm:text-lg md:text-xl">{t.lede}</p>
           <div id="waitlist" className="mt-10 flex w-full flex-col items-center gap-4">
             <WaitlistForm id="email-top" t={t} lang={lang} />
-            <p className="max-w-md text-sm text-muted-foreground">{t.early}</p>
+            <p className="max-w-md text-balance text-sm text-muted-foreground">{t.early}</p>
           </div>
         </section>
         <div id="product" className="scroll-mt-24"><AppPreview frameRef={frameRef} doc={previewDoc} /></div>

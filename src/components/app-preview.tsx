@@ -26,7 +26,7 @@ export function AppPreview({ frameRef, doc }: { frameRef: Ref<HTMLDivElement>; d
   const scale = boxWidth / shown.width;
   return (
     <div ref={frameRef} className="relative mx-auto w-full max-w-6xl px-6">
-      <div className="overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_rgb(255_255_255/0.09),0_-24px_120px_-40px_rgb(45_212_191/0.55),0_60px_120px_-40px_#000]">
+      <div className="overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_rgb(255_255_255/0.09),0_60px_120px_-40px_#000]">
         <div className="flex h-10 items-center gap-2 px-4 text-xs text-muted-foreground">
           <span className="size-2.5 rounded-full bg-white/12" />
           <span className="size-2.5 rounded-full bg-white/12" />

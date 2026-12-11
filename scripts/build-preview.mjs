@@ -10,7 +10,8 @@ import { build } from 'esbuild';
 
 const outDir = process.argv[2] ?? 'preview';
 const font = `data:font/woff2;base64,${readFileSync('public/fonts/inter.woff2').toString('base64')}`;
-const css = execFileSync('npx', ['@tailwindcss/cli', '-i', 'app/globals.css', '--minify'], { encoding: 'utf8' }).replaceAll('/fonts/inter.woff2', font);
+const siteFont = `data:font/woff2;base64,${readFileSync('public/fonts/schibsted-grotesk.woff2').toString('base64')}`;
+const css = execFileSync('npx', ['@tailwindcss/cli', '-i', 'app/globals.css', '--minify'], { encoding: 'utf8' }).replaceAll('/fonts/schibsted-grotesk.woff2', siteFont);
 const read = (name) => readFileSync(join('src/preview', name), 'utf8');
 const appCss = read('app.css').replace('url(__INTER__)', `url(${font})`);
 const scene = `const OPEN_ASK = ${JSON.stringify(read('open-ask.html'))};\n${read('scene.js')}`;

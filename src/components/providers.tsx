@@ -1,6 +1,4 @@
 import { Check } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
 import type { Copy } from '@/copy';
 import { PROVIDER_LOGO } from '@/components/provider-logos';
 
@@ -62,9 +60,8 @@ export function Providers({ t }: { t: Copy }) {
   return (
     <section id="providers" className="mx-auto mt-28 grid scroll-mt-24 w-full max-w-6xl items-center gap-12 px-6 sm:mt-40 md:grid-cols-[1fr_1.05fr] md:gap-16">
       <div>
-        <Badge variant="outline" className="rounded-full border-brand/30 px-3 py-1 text-brand-soft">{p.badge}</Badge>
-        <h2 className="mt-6 text-balance text-[34px] font-medium leading-[1.08] tracking-[-0.035em] sm:text-4xl md:text-5xl">{p.title}</h2>
-        <p className="mt-5 text-lg text-muted-foreground">{p.lede}</p>
+        <h2 className="text-balance text-[34px] font-medium leading-[1.08] tracking-[-0.035em] sm:text-4xl md:text-5xl">{p.title}</h2>
+        <p className="mt-5 text-pretty text-lg text-muted-foreground">{p.lede}</p>
         <ul className="mt-8 space-y-3">
           {p.points.map((point, index) => (
             <li key={point} className="flex items-start gap-3 text-[15px]">
@@ -79,10 +76,10 @@ export function Providers({ t }: { t: Copy }) {
         </ul>
       </div>
 
-      <Card className="gap-0 rounded-2xl border-0 bg-[#0f0f10] p-3 sm:p-5 shadow-[0_0_0_1px_rgb(255_255_255/0.07),inset_0_1px_0_rgb(255_255_255/0.05)]">
+      <div>
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {p.chat.map(([id, name]) => (
-            <div key={id} className="min-w-0 rounded-xl bg-white/[0.03] p-2.5 sm:p-3 shadow-[0_0_0_1px_rgb(255_255_255/0.06)]">
+            <div key={id} className="min-w-0 border-t border-white/10 pt-3">
               <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
                 <Avatar id={id} name={name} />
                 <div className="min-w-0">
@@ -90,7 +87,7 @@ export function Providers({ t }: { t: Copy }) {
                   <p className="text-xs text-muted-foreground">{p.subscription}</p>
                 </div>
               </div>
-              <p className="mt-3 flex items-center gap-1.5 whitespace-nowrap text-[11px] text-muted-foreground sm:text-xs">
+              <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
                 <span className="size-1.5 rounded-full bg-emerald-400" />
                 {p.signedIn}
               </p>
@@ -106,13 +103,13 @@ export function Providers({ t }: { t: Copy }) {
                 <Avatar id={id} name={name} />
                 <div className="min-w-0">
                   <p className="text-sm font-medium">{name}</p>
-                  <p className="text-sm leading-snug text-foreground/85"><MessageText text={text} /></p>
+                  <p className="text-pretty text-sm leading-snug text-foreground/85"><MessageText text={text} /></p>
                 </div>
               </div>
             ))}
           </div>
         </div>
-      </Card>
+      </div>
     </section>
   );
 }

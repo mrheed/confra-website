@@ -55,7 +55,6 @@ export function SiteFooter({ t }: { t: Copy }) {
           Confra
         </p>
         <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#0a0a0b] via-[#0a0a0b]/70 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-full bg-[radial-gradient(ellipse_60%_55%_at_50%_100%,rgb(45_212_191/0.28),transparent_70%)]" />
         <FooterLight />
       </div>
     </footer>
