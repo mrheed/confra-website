@@ -12,9 +12,9 @@ export function SiteHeader({ t }: { t: Copy }) {
       </a>
       <NavigationMenu className="hidden md:flex">
         <NavigationMenuList>
-          {t.nav.map((item) => (
+          {t.nav.map(([item, href]) => (
             <NavigationMenuItem key={item}>
-              <NavigationMenuLink href="#" className={`${navigationMenuTriggerStyle()} bg-transparent text-muted-foreground hover:text-foreground`}>
+              <NavigationMenuLink href={href} className={`${navigationMenuTriggerStyle()} bg-transparent text-muted-foreground hover:text-foreground`}>
                 {item}
               </NavigationMenuLink>
             </NavigationMenuItem>

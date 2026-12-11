@@ -5,11 +5,11 @@
 
 /* The app's own typeface: Inter, one variable file, served from the site. */
 @font-face {
-  font-family: "Inter";
+  font-family: "Schibsted Grotesk";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("/fonts/inter.woff2") format("woff2");
+  src: url("/fonts/schibsted-grotesk.woff2") format("woff2");
 }
 
 /* Confra's dark theme in shadcn's variables: near-black ground, quiet greys, and teal kept for light and the mark. */
@@ -38,7 +38,7 @@
 }
 
 @theme inline {
-  --font-sans: "Inter", -apple-system, "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-sans: "Schibsted Grotesk", -apple-system, "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -68,7 +68,7 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { color-scheme: dark; }
-  body { @apply bg-background text-foreground antialiased; font-feature-settings: "cv11", "ss01"; }
+  body { @apply bg-background text-foreground antialiased; }
 }
 
 /* The providers section's lines: a short dash runs from each subscription down into the channel. */

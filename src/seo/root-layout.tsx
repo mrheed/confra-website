@@ -8,7 +8,7 @@ export function RootLayout({ lang, children }: { lang: Lang; children: ReactNode
   return (
     <html lang={lang} className="dark">
       <head>
-        <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossOrigin="" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(lang) }} />
       </head>
       <body>{children}</body>

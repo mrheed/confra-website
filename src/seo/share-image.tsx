@@ -11,8 +11,8 @@ export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
 
 const PROVIDERS = ['Claude', 'Codex', 'Gemini', 'OpenRouter', 'DeepSeek'];
 
-function interFile(weight: 500 | 600): Promise<Buffer> {
-  return readFile(path.join(process.cwd(), `node_modules/@fontsource/inter/files/inter-latin-${weight}-normal.woff`));
+function fontFile(weight: 500 | 600): Promise<Buffer> {
+  return readFile(path.join(process.cwd(), `node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-${weight}-normal.woff`));
 }
 
 function Mark({ size }: { size: number }) {
@@ -27,7 +27,7 @@ function Mark({ size }: { size: number }) {
 
 export async function shareImage(lang: Lang): Promise<ImageResponse> {
   const t = COPY[lang];
-  const [regular, semibold] = await Promise.all([interFile(500), interFile(600)]);
+  const [regular, semibold] = await Promise.all([fontFile(500), fontFile(600)]);
   return new ImageResponse(
     (
       <div
@@ -38,9 +38,9 @@ export async function shareImage(lang: Lang): Promise<ImageResponse> {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '64px 72px',
-          background: 'radial-gradient(ellipse 80% 70% at 50% 120%, rgba(45,212,191,0.5), rgba(10,10,11,0) 70%), #0a0a0b',
+          background: '#0a0a0b',
           color: '#ededeb',
-          fontFamily: 'Inter',
+          fontFamily: 'Schibsted Grotesk',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -66,8 +66,8 @@ export async function shareImage(lang: Lang): Promise<ImageResponse> {
     {
       ...SHARE_IMAGE_SIZE,
       fonts: [
-        { name: 'Inter', data: regular, weight: 500, style: 'normal' },
-        { name: 'Inter', data: semibold, weight: 600, style: 'normal' },
+        { name: 'Schibsted Grotesk', data: regular, weight: 500, style: 'normal' },
+        { name: 'Schibsted Grotesk', data: semibold, weight: 600, style: 'normal' },
       ],
     },
   );

@@ -53,13 +53,13 @@ const ARTS: Record<Art, (c: Ctx, w: number, h: number) => Order> = {
   },
 };
 
-// The picture's share of the card, from the bottom: the words keep the top, and the two never cross.
+// The picture's share of its canvas, from the bottom: on a card the words keep the top; alone, it fills its box.
 const ART_SHARE = 0.56;
 
 interface Square { homeX: number; homeY: number; x: number; y: number; size: number; colour: string; brightness: number; phase: number; speed: number; order: number }
 
-function sample(art: Art, w: number, cardHeight: number): Square[] {
-  const h = Math.round(cardHeight * ART_SHARE);
+function sample(art: Art, w: number, cardHeight: number, share: number): Square[] {
+  const h = Math.round(cardHeight * share);
   const top = cardHeight - h;
   const mask = document.createElement('canvas');
   mask.width = w; mask.height = h;
@@ -83,7 +83,7 @@ function sample(art: Art, w: number, cardHeight: number): Square[] {
   return squares;
 }
 
-export function playArt(canvas: HTMLCanvasElement, art: Art): () => void {
+export function playArt(canvas: HTMLCanvasElement, art: Art, share = ART_SHARE): () => void {
   const context = canvas.getContext('2d');
   const card = canvas.parentElement;
   if (context === null || card === null) return () => undefined;
@@ -99,7 +99,7 @@ export function playArt(canvas: HTMLCanvasElement, art: Art): () => void {
     width = canvas.clientWidth; height = canvas.clientHeight;
     canvas.width = width * ratio; canvas.height = height * ratio;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    squares = sample(art, Math.round(width), Math.round(height));
+    squares = sample(art, Math.round(width), Math.round(height), share);
   };
   const draw = (time: number) => {
     const seconds = time / 1000;
