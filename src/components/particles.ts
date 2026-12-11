@@ -5,49 +5,62 @@ export type Art = 'mark' | 'streams' | 'ripples' | 'check';
 type Order = (x: number, y: number) => number;
 type Ctx = CanvasRenderingContext2D;
 
-const PALETTE = ['#2dd4bf', '#2dd4bf', '#4ade80', '#4ade80', '#5eead4', '#86efac', '#a7f3d0', '#ecfeff'];
+// Light teals up to white, so each drawing reads as lit; the darker teal is doubled so a few bright squares sparkle.
+const PALETTE = ['#2dd4bf', '#2dd4bf', '#5eead4', '#99f6e4', '#ccfbf1', '#ffffff'];
 
+// Each drawing fills a w x h box, whole and centred with room to spare, so no card's picture runs off its edges.
 const ARTS: Record<Art, (c: Ctx, w: number, h: number) => Order> = {
   mark(c, w, h) {
-    const s = Math.min(w, h) / 64 * 0.78;
-    c.save(); c.translate(w * 0.56 - 32 * s, h * 0.6 - 32 * s); c.scale(s, s);
+    const s = Math.min(w, h) / 64 * 0.86;
+    c.save(); c.translate(w / 2 - 32 * s, h / 2 - 32 * s); c.scale(s, s);
     c.lineCap = 'round'; c.strokeStyle = '#fff'; c.fillStyle = '#fff';
-    c.lineWidth = 10; c.beginPath(); c.arc(30.5, 32, 24, -0.92, 0.92, true); c.stroke();
-    c.lineWidth = 7; c.beginPath(); c.moveTo(57, 18); c.lineTo(31, 32); c.moveTo(59, 32); c.lineTo(31, 32); c.moveTo(57, 46); c.lineTo(31, 32); c.stroke();
+    c.lineWidth = 9; c.beginPath(); c.arc(30.5, 32, 24, -0.92, 0.92, true); c.stroke();
+    c.lineWidth = 6; c.beginPath(); c.moveTo(57, 18); c.lineTo(31, 32); c.moveTo(59, 32); c.lineTo(31, 32); c.moveTo(57, 46); c.lineTo(31, 32); c.stroke();
     c.beginPath(); c.arc(30, 32, 7, 0, Math.PI * 2); c.fill(); c.restore();
     return (x, y) => (x + y) / (w + h);
   },
   streams(c, w, h) {
-    const end: [number, number] = [w * 0.74, h * 0.64];
+    const end: [number, number] = [w * 0.78, h * 0.5];
     c.strokeStyle = '#fff'; c.lineCap = 'round';
-    for (const [sx, sy] of [[w * 0.08, h * 0.34], [w * -0.02, h * 0.7], [w * 0.22, h * 1.02]] as const) {
-      const at = (t: number): [number, number] => [sx + (end[0] - sx) * t + Math.sin(t * Math.PI) * 20, sy + (end[1] - sy) * t - Math.sin(t * Math.PI) * 30];
+    for (const startY of [0.18, 0.5, 0.82]) {
+      const sx = w * 0.12;
+      const sy = h * startY;
+      const at = (t: number): [number, number] => [sx + (end[0] - sx) * t, sy + (end[1] - sy) * (t * t * (3 - 2 * t))];
       for (let i = 0; i < 40; i += 1) {
         const [x1, y1] = at(i / 40);
         const [x2, y2] = at((i + 1) / 40);
-        c.lineWidth = 22 * (1 - i / 40) + 5; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+        c.lineWidth = 14 * (1 - i / 40) + 5; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
       }
     }
-    c.fillStyle = '#fff'; c.beginPath(); c.arc(end[0], end[1], 10, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(end[0], end[1], 11, 0, Math.PI * 2); c.fill();
     return (x) => x / w;
   },
   ripples(c, w, h) {
-    const centre: [number, number] = [w * 0.6, h * 0.64];
+    const centre: [number, number] = [w / 2, h / 2];
+    const step = Math.min(w, h) * 0.12;
     c.strokeStyle = '#fff'; c.lineCap = 'round';
-    [28, 56, 84, 112].forEach((radius, i) => { c.lineWidth = 8 - i; c.beginPath(); c.arc(centre[0], centre[1], radius, -2.6 + i * 0.2, 1.9 - i * 0.15); c.stroke(); });
-    c.fillStyle = '#fff'; c.beginPath(); c.arc(centre[0], centre[1], 12, 0, Math.PI * 2); c.fill();
-    return (x, y) => Math.hypot(x - centre[0], y - centre[1]) / 120;
+    [1, 2, 3].forEach((ring, i) => { c.lineWidth = 7 - i * 1.5; c.beginPath(); c.arc(centre[0], centre[1], step * ring + 8, -2.5 + i * 0.25, 1.9 - i * 0.2); c.stroke(); });
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(centre[0], centre[1], 11, 0, Math.PI * 2); c.fill();
+    return (x, y) => Math.hypot(x - centre[0], y - centre[1]) / (step * 4);
   },
   check(c, w, h) {
-    c.strokeStyle = '#fff'; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = 24;
-    c.beginPath(); c.moveTo(w * 0.3, h * 0.62); c.lineTo(w * 0.47, h * 0.79); c.lineTo(w * 0.85, h * 0.4); c.stroke();
+    const size = Math.min(w, h) * 0.62;
+    const left = w / 2 - size / 2;
+    const top = h / 2 - size * 0.36;
+    c.strokeStyle = '#fff'; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = 20;
+    c.beginPath(); c.moveTo(left, top + size * 0.4); c.lineTo(left + size * 0.36, top + size * 0.74); c.lineTo(left + size, top); c.stroke();
     return (x) => x / w;
   },
 };
 
+// The picture's share of the card, from the bottom: the words keep the top, and the two never cross.
+const ART_SHARE = 0.56;
+
 interface Square { homeX: number; homeY: number; x: number; y: number; size: number; colour: string; brightness: number; phase: number; speed: number; order: number }
 
-function sample(art: Art, w: number, h: number): Square[] {
+function sample(art: Art, w: number, cardHeight: number): Square[] {
+  const h = Math.round(cardHeight * ART_SHARE);
+  const top = cardHeight - h;
   const mask = document.createElement('canvas');
   mask.width = w; mask.height = h;
   const c = mask.getContext('2d');
@@ -55,14 +68,14 @@ function sample(art: Art, w: number, h: number): Square[] {
   const order = ARTS[art](c, w, h);
   const pixels = c.getImageData(0, 0, w, h).data;
   const squares: Square[] = [];
-  for (let y = 0; y < h; y += 5) {
-    for (let x = 0; x < w; x += 5) {
+  for (let y = 0; y < h; y += 4) {
+    for (let x = 0; x < w; x += 4) {
       const inside = (pixels[(y * w + x) * 4 + 3] ?? 0) > 0;
-      if (!(inside ? Math.random() < 0.7 : Math.random() < 0.012)) continue;
+      if (!(inside ? Math.random() < 0.82 : Math.random() < 0.006)) continue;
       squares.push({
-        homeX: x, homeY: y, x, y, size: Math.random() < 0.15 ? 3 : 2,
+        homeX: x, homeY: y + top, x, y: y + top, size: Math.random() < 0.2 ? 3 : 2,
         colour: PALETTE[Math.floor(Math.random() * PALETTE.length)] ?? '#2dd4bf',
-        brightness: inside ? 0.6 + Math.random() * 0.4 : 0.3 + Math.random() * 0.35,
+        brightness: inside ? 0.78 + Math.random() * 0.22 : 0.25 + Math.random() * 0.3,
         phase: Math.random() * Math.PI * 2, speed: 1 + Math.random() * 2.5, order: order(x, y),
       });
     }

@@ -1,29 +1,15 @@
-import { useEffect, useMemo, useRef, useState, type Ref } from 'react';
-import interUrl from '@/assets/inter.woff2?url';
-import appCss from '@/preview/app.css?raw';
-import launchHtml from '@/preview/launch.html?raw';
-import openAskHtml from '@/preview/open-ask.html?raw';
-import sceneJs from '@/preview/scene.js?raw';
+'use client';
 
-// The screen the capture was taken at; the frame scales it to fit, so it looks the same at any width.
-const SCREEN = { width: 1280, height: 760 };
-
-// The real app's #launch screen, its own CSS and font, in a frame of its own so its styles and the site's never mix.
-function previewDocument(): string {
-  const css = appCss.replace('url(__INTER__)', `url(${interUrl})`);
-  const scene = `const OPEN_ASK = ${JSON.stringify(openAskHtml)};\n${sceneJs}`;
-  return `<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><style>${css}
-html,body{overflow:hidden}*{cursor:default!important}</style></head><body>${launchHtml}<script>${scene.replaceAll('</', '<\\/')}</script></body></html>`;
-}
+import { useEffect, useRef, useState, type Ref } from 'react';
+import { SCREEN } from '@/preview/screen';
 
 /**
  * The product, live: the captured app plays a short scene on a loop (an ask, a page, a question for you, your answer,
  * a review, shipped). It can't be clicked: it is a picture that moves, not a demo to get lost in.
  */
-export function AppPreview({ frameRef }: { frameRef: Ref<HTMLDivElement> }) {
+export function AppPreview({ frameRef, doc }: { frameRef: Ref<HTMLDivElement>; doc: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
-  const doc = useMemo(previewDocument, []);
   useEffect(() => {
     const box = boxRef.current;
     if (box === null) return;
