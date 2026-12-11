@@ -48,6 +48,7 @@ export function SiteFooter({ t }: { t: Copy }) {
             {t.by} <span className="text-foreground">Heed</span>
           </a>
         </div>
+        <p className="mt-4 max-w-3xl text-pretty text-xs leading-relaxed text-muted-foreground">{t.trademarks}</p>
       </div>
       <div className="relative mt-10 h-[34vw] max-h-[460px] min-h-40 select-none" aria-hidden="true">
         <p className="absolute inset-x-0 bottom-[6%] text-center text-[25vw] font-semibold leading-none tracking-[-0.07em] text-foreground/90 [@media(min-width:1600px)]:text-[400px]">
