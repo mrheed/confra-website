@@ -19,13 +19,12 @@ export function Landing({ t, lang, previewDoc }: { t: Copy; lang: Lang; previewD
       <div className="relative">
         <Strands focusRef={frameRef} />
         <SiteHeader t={t} />
-        <section className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-6 pb-28 pt-28 text-center md:pt-36">
-          <h1 className="text-[44px] font-medium leading-[1.02] tracking-[-0.045em] sm:text-6xl md:text-[80px]">
-            {t.h1a}
-            <br />
-            <span className="text-muted-foreground">{t.h1b}</span>
+        <section className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-20 text-center sm:pb-28 sm:pt-28 md:pt-36">
+          <h1 className="text-[40px] font-medium leading-[1.04] tracking-[-0.045em] sm:text-6xl md:text-[80px]">
+            <span className="block text-balance">{t.h1a}</span>
+            <span className="block text-balance text-muted-foreground">{t.h1b}</span>
           </h1>
-          <p className="mt-8 max-w-2xl text-lg text-muted-foreground md:text-xl">{t.lede}</p>
+          <p className="mt-6 max-w-2xl text-pretty text-base text-muted-foreground sm:mt-8 sm:text-lg md:text-xl">{t.lede}</p>
           <div id="waitlist" className="mt-10 flex w-full flex-col items-center gap-4">
             <WaitlistForm id="email-top" t={t} lang={lang} />
             <p className="max-w-md text-sm text-muted-foreground">{t.early}</p>
@@ -35,15 +34,15 @@ export function Landing({ t, lang, previewDoc }: { t: Copy; lang: Lang; previewD
       </div>
       <Providers t={t} />
       <FeatureCards t={t} />
-      <section className="mx-auto mt-48 flex max-w-4xl flex-col items-center px-6 text-center">
+      <section className="mx-auto mt-32 flex max-w-4xl flex-col items-center px-6 text-center sm:mt-48">
         <ConfraMark size={40} className="text-brand" />
-        <h2 className="mt-8 text-5xl font-medium tracking-[-0.04em] md:text-6xl">{t.closing}</h2>
+        <h2 className="mt-8 text-balance text-4xl font-medium tracking-[-0.04em] sm:text-5xl md:text-6xl">{t.closing}</h2>
         <div className="mt-10 flex w-full justify-center"><WaitlistForm id="email-bottom" t={t} lang={lang} /></div>
       </section>
-      <footer className="mx-auto mt-40 flex w-full max-w-6xl flex-wrap items-center gap-6 px-6 py-10 text-sm text-muted-foreground">
+      <footer className="mx-auto mt-28 flex w-full max-w-6xl flex-col items-center gap-4 px-6 py-10 text-sm text-muted-foreground sm:mt-40 sm:flex-row sm:gap-6">
         <span className="flex items-center gap-2 text-foreground"><ConfraMark size={16} className="text-brand" />Confra</span>
         <nav className="flex gap-6">{t.footer.map((item) => <a key={item} href="#" className="hover:text-foreground">{item}</a>)}</nav>
-        <a href="https://github.com/mrheed" target="_blank" rel="noreferrer" className="ml-auto flex items-center gap-1.5 hover:text-foreground">
+        <a href="https://github.com/mrheed" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-foreground sm:ml-auto">
           {t.builtWith}
           <Heart aria-label={t.love} className="size-3.5 fill-brand text-brand" />
           {t.by} <span className="text-foreground">Heed</span>

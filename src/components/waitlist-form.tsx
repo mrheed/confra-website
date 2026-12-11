@@ -32,11 +32,11 @@ export function WaitlistForm({ id, t, lang }: { id: string; t: Copy; lang: strin
     }
   };
   if (state === 'joined') {
-    return <p className="flex h-12 items-center text-base text-foreground animate-in fade-in">{t.joined}</p>;
+    return <p className="flex min-h-12 max-w-md items-center text-pretty text-base text-foreground animate-in fade-in">{t.joined}</p>;
   }
   return (
     <form onSubmit={(event) => void onSubmit(event)} className="flex w-full max-w-md flex-col gap-2">
-      <div className="flex gap-2 rounded-full bg-white/5 p-1 shadow-[0_0_0_1px_rgb(255_255_255/0.1)] focus-within:shadow-[0_0_0_1px_var(--brand)]">
+      <div className="flex flex-col gap-1 rounded-3xl bg-white/5 p-1 shadow-[0_0_0_1px_rgb(255_255_255/0.1)] focus-within:shadow-[0_0_0_1px_var(--brand)] sm:flex-row sm:gap-2 sm:rounded-full">
         <label htmlFor={id} className="sr-only">{t.emailLabel}</label>
         <Input
           id={id}
@@ -45,9 +45,9 @@ export function WaitlistForm({ id, t, lang }: { id: string; t: Copy; lang: strin
           required
           autoComplete="email"
           placeholder={t.emailPlaceholder}
-          className="h-10 min-w-0 flex-1 border-0 bg-transparent pl-4 text-base shadow-none focus-visible:ring-0 dark:bg-transparent"
+          className="h-11 min-w-0 flex-1 border-0 bg-transparent pl-4 text-base shadow-none focus-visible:ring-0 sm:h-10 dark:bg-transparent"
         />
-        <Button type="submit" disabled={state === 'sending'} className="h-10 rounded-full px-5 text-[15px]">{t.join}</Button>
+        <Button type="submit" disabled={state === 'sending'} className="h-11 w-full rounded-full px-5 text-[15px] sm:h-10 sm:w-auto">{t.join}</Button>
       </div>
       {state === 'failed' && <p className="pl-4 text-left text-sm text-destructive">{t.failed}</p>}
     </form>
