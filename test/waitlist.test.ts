@@ -43,6 +43,7 @@ describe('the waitlist', () => {
 
   it('refuses another site’s page, and keeps nothing', async () => {
     expect((await handleJoin(post({ email: 'ana@example.com' }, { origin: 'https://elsewhere.example' }), db)).status).toBe(403);
+    expect((await handleJoin(post({ email: 'ana@example.com' }, { origin: 'null' }), db)).status).toBe(403);
     expect(await emails()).toEqual([]);
   });
 

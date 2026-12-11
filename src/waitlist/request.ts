@@ -15,10 +15,14 @@ function addressOf(request: Request): string {
   return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
 }
 
-// A browser always names the page it posts from; one from another site's page is refused.
+// A browser always names the page it posts from; one from another site's page is refused, and so is a page with no
+// address of its own (a sandboxed frame sends "null").
 function fromAnotherSite(request: Request): boolean {
   const origin = request.headers.get('origin');
-  return origin !== null && new URL(origin).host !== new URL(request.url).host;
+  if (origin === null) {
+    return false;
+  }
+  return !URL.canParse(origin) || new URL(origin).host !== new URL(request.url).host;
 }
 
 export async function handleJoin(request: Request, db: WaitlistDb): Promise<Response> {
