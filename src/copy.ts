@@ -1,6 +1,12 @@
 // Every word on the page, in English (/) and Indonesian (/id).
 export const COPY = {
   en: {
+    seo: {
+      title: 'Confra: put AI agents to work inside your team',
+      description: 'One workspace where your people and AI agents plan, build and review together. Bring Claude, Codex, Gemini, OpenRouter, DeepSeek or any model. Join the waitlist for early access.',
+      imageAlt: 'Confra: put AI agents to work inside your team.',
+      ogLocale: 'en_US',
+    },
     nav: ['Product', 'Pricing', 'Docs'],
     join: 'Request early access',
     emailLabel: 'Work email',
@@ -41,6 +47,12 @@ export const COPY = {
     love: 'love',
   },
   id: {
+    seo: {
+      title: 'Confra: pekerjakan agen AI di dalam tim Anda',
+      description: 'Satu ruang kerja tempat tim dan agen AI Anda merencanakan, membangun, dan mereview bersama. Bawa Claude, Codex, Gemini, OpenRouter, DeepSeek, atau model apa pun. Gabung waitlist untuk akses awal.',
+      imageAlt: 'Confra: pekerjakan agen AI di dalam tim Anda.',
+      ogLocale: 'id_ID',
+    },
     nav: ['Produk', 'Harga', 'Dokumentasi'],
     join: 'Minta akses awal',
     emailLabel: 'Email kerja',
