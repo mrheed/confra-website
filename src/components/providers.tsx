@@ -63,27 +63,29 @@ function Converge() {
 export function Providers({ t }: { t: Copy }) {
   const p = t.providers;
   return (
-    <section className="mx-auto mt-40 grid w-full max-w-6xl items-center gap-16 px-6 md:grid-cols-[1fr_1.05fr]">
+    <section className="mx-auto mt-28 grid w-full max-w-6xl items-center gap-12 px-6 sm:mt-40 md:grid-cols-[1fr_1.05fr] md:gap-16">
       <div>
         <Badge variant="outline" className="rounded-full border-brand/30 px-3 py-1 text-brand-soft">{p.badge}</Badge>
-        <h2 className="mt-6 text-4xl font-medium tracking-[-0.035em] md:text-5xl">{p.title}</h2>
+        <h2 className="mt-6 text-balance text-[34px] font-medium leading-[1.08] tracking-[-0.035em] sm:text-4xl md:text-5xl">{p.title}</h2>
         <p className="mt-5 text-lg text-muted-foreground">{p.lede}</p>
         <ul className="mt-8 space-y-3">
           {p.points.map((point, index) => (
-            <li key={point} className="flex items-center gap-3 text-[15px]">
-              <Check className="size-4 text-brand" aria-hidden="true" />
-              {point}
-              {/* signing in with Codex and Gemini subscriptions isn't built yet; the rest works today */}
-              {index === 0 && <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-xs text-muted-foreground">{p.soon}</span>}
+            <li key={point} className="flex items-start gap-3 text-[15px]">
+              <Check className="mt-1 size-4 shrink-0 text-brand" aria-hidden="true" />
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                {point}
+                {/* signing in with Codex and Gemini subscriptions isn't built yet; the rest works today */}
+                {index === 0 && <span className="whitespace-nowrap rounded-full bg-white/[0.06] px-2 py-0.5 text-xs text-muted-foreground">{p.soon}</span>}
+              </span>
             </li>
           ))}
         </ul>
       </div>
 
-      <Card className="gap-0 rounded-2xl border-0 bg-[#0f0f10] p-5 shadow-[0_0_0_1px_rgb(255_255_255/0.07),inset_0_1px_0_rgb(255_255_255/0.05)]">
-        <div className="grid grid-cols-3 gap-3">
+      <Card className="gap-0 rounded-2xl border-0 bg-[#0f0f10] p-3 sm:p-5 shadow-[0_0_0_1px_rgb(255_255_255/0.07),inset_0_1px_0_rgb(255_255_255/0.05)]">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {p.chat.map(([id, name]) => (
-            <div key={id} className="rounded-xl bg-white/[0.03] p-3 shadow-[0_0_0_1px_rgb(255_255_255/0.06)]">
+            <div key={id} className="min-w-0 rounded-xl bg-white/[0.03] p-2.5 sm:p-3 shadow-[0_0_0_1px_rgb(255_255_255/0.06)]">
               <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
                 <Avatar id={id} name={name} />
                 <div className="min-w-0">
@@ -91,7 +93,7 @@ export function Providers({ t }: { t: Copy }) {
                   <p className="text-xs text-muted-foreground">{p.subscription}</p>
                 </div>
               </div>
-              <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
+              <p className="mt-3 flex items-center gap-1.5 whitespace-nowrap text-[11px] text-muted-foreground sm:text-xs">
                 <span className="size-1.5 rounded-full bg-emerald-400" />
                 {p.signedIn}
               </p>
