@@ -5,5 +5,6 @@ import { handleJoin } from '@/waitlist/request';
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request): Promise<Response> {
-  return handleJoin(request, await waitlistDb());
+  // the database address is already a secret on Vercel, so it keys the address hash with nothing more to set
+  return handleJoin(request, await waitlistDb(), process.env.DATABASE_URL ?? '');
 }
