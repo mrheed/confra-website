@@ -1,10 +1,10 @@
 'use client';
 
-import { Heart } from 'lucide-react';
 import { useRef } from 'react';
 import { AppPreview } from '@/components/app-preview';
 import { FeatureCards } from '@/components/feature-cards';
 import { Providers } from '@/components/providers';
+import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/header';
 import { ConfraMark } from '@/components/mark';
 import { Strands } from '@/components/strands';
@@ -30,24 +30,16 @@ export function Landing({ t, lang, previewDoc }: { t: Copy; lang: Lang; previewD
             <p className="max-w-md text-sm text-muted-foreground">{t.early}</p>
           </div>
         </section>
-        <AppPreview frameRef={frameRef} doc={previewDoc} />
+        <div id="product" className="scroll-mt-24"><AppPreview frameRef={frameRef} doc={previewDoc} /></div>
       </div>
       <Providers t={t} />
       <FeatureCards t={t} />
-      <section className="mx-auto mt-32 flex max-w-4xl flex-col items-center px-6 text-center sm:mt-48">
+      <section id="join" className="mx-auto mt-32 flex max-w-4xl scroll-mt-24 flex-col items-center px-6 text-center sm:mt-48">
         <ConfraMark size={40} className="text-brand" />
         <h2 className="mt-8 text-balance text-4xl font-medium tracking-[-0.04em] sm:text-5xl md:text-6xl">{t.closing}</h2>
         <div className="mt-10 flex w-full justify-center"><WaitlistForm id="email-bottom" t={t} lang={lang} /></div>
       </section>
-      <footer className="mx-auto mt-28 flex w-full max-w-6xl flex-col items-center gap-4 px-6 py-10 text-sm text-muted-foreground sm:mt-40 sm:flex-row sm:gap-6">
-        <span className="flex items-center gap-2 text-foreground"><ConfraMark size={16} className="text-brand" />Confra</span>
-        <nav className="flex gap-6">{t.footer.map((item) => <a key={item} href="#" className="hover:text-foreground">{item}</a>)}</nav>
-        <a href="https://github.com/mrheed" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-foreground sm:ml-auto">
-          {t.builtWith}
-          <Heart aria-label={t.love} className="size-3.5 fill-brand text-brand" />
-          {t.by} <span className="text-foreground">Heed</span>
-        </a>
-      </footer>
+      <SiteFooter t={t} />
     </div>
   );
 }

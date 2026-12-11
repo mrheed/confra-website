@@ -23,7 +23,7 @@ function FeatureCard({ art, title, line }: { art: Art; title: string; line: stri
 
 export function FeatureCards({ t }: { t: Copy }) {
   return (
-    <section className="mx-auto mt-28 w-full max-w-6xl px-6 sm:mt-40">
+    <section id="features" className="mx-auto mt-28 w-full scroll-mt-24 max-w-6xl px-6 sm:mt-40">
       <div className="mb-12 max-w-3xl">
         <h2 className="text-balance text-[34px] font-medium leading-[1.08] tracking-[-0.035em] sm:text-4xl md:text-5xl">{t.featuresTitle}</h2>
         <p className="mt-4 text-lg text-muted-foreground">{t.featuresLede}</p>

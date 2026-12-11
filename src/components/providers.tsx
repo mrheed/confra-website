@@ -63,7 +63,7 @@ function Converge() {
 export function Providers({ t }: { t: Copy }) {
   const p = t.providers;
   return (
-    <section className="mx-auto mt-28 grid w-full max-w-6xl items-center gap-12 px-6 sm:mt-40 md:grid-cols-[1fr_1.05fr] md:gap-16">
+    <section id="providers" className="mx-auto mt-28 grid scroll-mt-24 w-full max-w-6xl items-center gap-12 px-6 sm:mt-40 md:grid-cols-[1fr_1.05fr] md:gap-16">
       <div>
         <Badge variant="outline" className="rounded-full border-brand/30 px-3 py-1 text-brand-soft">{p.badge}</Badge>
         <h2 className="mt-6 text-balance text-[34px] font-medium leading-[1.08] tracking-[-0.035em] sm:text-4xl md:text-5xl">{p.title}</h2>
