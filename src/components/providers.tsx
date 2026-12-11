@@ -65,14 +65,16 @@ export function Providers({ t }: { t: Copy }) {
   return (
     <section className="mx-auto mt-40 grid w-full max-w-6xl items-center gap-16 px-6 md:grid-cols-[1fr_1.05fr]">
       <div>
-        <Badge variant="outline" className="rounded-full border-brand/30 px-3 py-1 text-brand-soft">{p.soon}</Badge>
+        <Badge variant="outline" className="rounded-full border-brand/30 px-3 py-1 text-brand-soft">{p.badge}</Badge>
         <h2 className="mt-6 text-4xl font-medium tracking-[-0.035em] md:text-5xl">{p.title}</h2>
         <p className="mt-5 text-lg text-muted-foreground">{p.lede}</p>
         <ul className="mt-8 space-y-3">
-          {p.points.map((point) => (
+          {p.points.map((point, index) => (
             <li key={point} className="flex items-center gap-3 text-[15px]">
               <Check className="size-4 text-brand" aria-hidden="true" />
               {point}
+              {/* signing in with Codex and Gemini subscriptions isn't built yet; the rest works today */}
+              {index === 0 && <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-xs text-muted-foreground">{p.soon}</span>}
             </li>
           ))}
         </ul>
