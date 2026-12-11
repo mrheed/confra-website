@@ -2,8 +2,9 @@ import { Check } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import type { Copy } from '@/copy';
+import { PROVIDER_LOGO } from '@/components/provider-logos';
 
-// Each provider's own colour, as the app shows its agents.
+// Each provider's own colour: the lines that run from its subscription into the channel.
 const PROVIDER_COLOUR: Record<string, string> = {
   claude: '#d97757',
   codex: '#10a37f',
@@ -12,12 +13,8 @@ const PROVIDER_COLOUR: Record<string, string> = {
 
 function Avatar({ id, name }: { id: string; name: string }) {
   return (
-    <span
-      aria-hidden="true"
-      className="grid size-8 shrink-0 place-items-center rounded-lg text-sm font-semibold text-black/80"
-      style={{ background: PROVIDER_COLOUR[id] }}
-    >
-      {name.charAt(0)}
+    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/[0.06] shadow-[0_0_0_1px_rgb(255_255_255/0.06)]">
+      <img src={PROVIDER_LOGO[id]} alt={name} width={20} height={20} className="size-5" />
     </span>
   );
 }
