@@ -70,3 +70,9 @@
   html { color-scheme: dark; }
   body { @apply bg-background text-foreground antialiased; font-feature-settings: "cv11", "ss01"; }
 }
+
+/* The providers section's lines: a short dash runs from each subscription down into the channel. */
+@keyframes converge {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}

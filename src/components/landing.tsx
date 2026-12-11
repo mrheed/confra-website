@@ -4,6 +4,7 @@ import { Heart } from 'lucide-react';
 import { useRef } from 'react';
 import { AppPreview } from '@/components/app-preview';
 import { FeatureCards } from '@/components/feature-cards';
+import { Providers } from '@/components/providers';
 import { SiteHeader } from '@/components/header';
 import { ConfraMark } from '@/components/mark';
 import { Strands } from '@/components/strands';
@@ -32,6 +33,7 @@ export function Landing({ t, lang, previewDoc }: { t: Copy; lang: Lang; previewD
         </section>
         <AppPreview frameRef={frameRef} doc={previewDoc} />
       </div>
+      <Providers t={t} />
       <FeatureCards t={t} />
       <section className="mx-auto mt-48 flex max-w-4xl flex-col items-center px-6 text-center">
         <ConfraMark size={40} className="text-brand" />
